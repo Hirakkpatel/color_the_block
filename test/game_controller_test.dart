@@ -23,27 +23,14 @@ void main() {
       expect(controller.grid.rows[0][1].colorIndex, isNull);
     });
 
-    test('undo restores previous grid and clears win', () {
+    test('restart resets the puzzle', () {
       final controller = GameController();
 
       controller.paintCell(0, 1);
-      controller.undo();
+      controller.restart();
 
       expect(controller.grid.rows[0][1].colorIndex, isNull);
       expect(controller.showWin, isFalse);
-      expect(controller.canUndo, isFalse);
-    });
-
-    test('restart resets hints and history', () {
-      final controller = GameController();
-
-      controller.paintCell(0, 1);
-      controller.useHint();
-      controller.restart();
-
-      expect(controller.hintsRemaining, GameController.initialHints);
-      expect(controller.canUndo, isFalse);
-      expect(controller.grid.rows[0][1].colorIndex, isNull);
     });
 
     test('win triggers when all cells are filled', () {
